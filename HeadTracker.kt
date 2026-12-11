@@ -25,6 +25,11 @@ class HeadTracker(
     private val raw = FloatArray(16)
     private val remapped = FloatArray(16)
 
+    /** Vira true depois da primeira leitura do sensor. */
+    @Volatile
+    var ready = false
+        private set
+
     @Volatile
     var matrix: FloatArray = FloatArray(16).also { Matrix.setIdentityM(it, 0) }
         private set
@@ -47,6 +52,7 @@ class HeadTracker(
         }
         SensorManager.remapCoordinateSystem(raw, axisX, axisY, remapped)
         matrix = remapped.copyOf()
+        ready = true
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}

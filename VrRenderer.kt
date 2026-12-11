@@ -118,7 +118,7 @@ class VrRenderer(
 
         // Rotação da cabeça relativa à posição "central" (recentralizar)
         val current = head.matrix
-        if (recenter) {
+        if (recenter && head.ready) {
             recenter = false
             Matrix.transposeM(ref, 0, current, 0)
         }
